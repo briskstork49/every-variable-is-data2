@@ -7,5 +7,9 @@ if (line.length < 1 || line.length > 200) {
   throw new Error(`Entry must be 1-200 characters, got ${line.length}`);
 }
 
+if (line.includes("\n")) {
+  throw new Error("Entry must be a single line");
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line);
